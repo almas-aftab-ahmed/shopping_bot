@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Ted Bundy</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/5/5a/Ted_Bundy_headshot.jpg" alt="Ted Bundy" style="width:220px;float:right;margin:0 0 1em 1em;border-radius:8px;">
+<p><strong>Ted Bundy</strong> was one of America’s most infamous serial killers, known for his charm and intelligence. He confessed to 30 homicides committed in the 1970s, but the true number of victims is unknown. Bundy’s crimes, escapes, and trial captivated the nation and left a lasting legacy on criminal psychology.</p>
+<p><em>Why did he do it?</em> Bundy’s case is often cited in studies of psychopathy and criminal behavior, as he showed little remorse and manipulated those around him with ease.</p>
+
+<form method="post" style="margin-top:2em;">
+  <button type="submit" name="like">👍 Like</button> <span>{{ like_count }} likes</span>
+</form>
+
+<div class="comments-section">
+  <h3>Comments</h3>
+  <form method="post">
+    <input type="text" name="comment_text" placeholder="Add a comment..." required style="width:60%;padding:0.5em;">
+    <button type="submit" name="comment">Post</button>
+  </form>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %} 

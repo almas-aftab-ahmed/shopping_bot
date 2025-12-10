@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Elizabeth Bathory</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/2/2e/Elizabeth_Bathory_Portrait.jpg" alt="Elizabeth Bathory" style="width:220px;float:right;margin:0 0 1em 1em;border-radius:8px;">
+<p><strong>Elizabeth Bathory</strong>, known as the Blood Countess, was a Hungarian noblewoman accused of torturing and killing hundreds of young women in the late 16th and early 17th centuries. Her gruesome crimes have made her a legendary figure in the annals of serial murder.</p>
+<p><em>Fact or legend?</em> Some historians debate the extent of her crimes, but her story remains one of the most chilling in history.</p>
+
+<form method="post" style="margin-top:2em;">
+  <button type="submit" name="like">👍 Like</button> <span>{{ like_count }} likes</span>
+</form>
+
+<div class="comments-section">
+  <h3>Comments</h3>
+  <form method="post">
+    <input type="text" name="comment_text" placeholder="Add a comment..." required style="width:60%;padding:0.5em;">
+    <button type="submit" name="comment">Post</button>
+  </form>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %} 

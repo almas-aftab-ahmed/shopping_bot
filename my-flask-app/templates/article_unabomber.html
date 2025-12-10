@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>The Unabomber</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/4/4a/Ted_Kaczynski.jpg" alt="The Unabomber" style="width:220px;float:right;margin:0 0 1em 1em;border-radius:8px;">
+<p><strong>The Unabomber</strong> was the moniker given to Ted Kaczynski, a former mathematics professor who carried out a nationwide bombing campaign in the United States from 1978 to 1995. His manifesto, which railed against modern technology, was published by major newspapers at his demand.</p>
+<p><em>What drove the Unabomber?</em> Kaczynski’s anti-technology philosophy and ability to evade capture for years made his case one of the most notorious in modern history.</p>
+
+<form method="post" style="margin-top:2em;">
+  <button type="submit" name="like">👍 Like</button> <span>{{ like_count }} likes</span>
+</form>
+
+<div class="comments-section">
+  <h3>Comments</h3>
+  <form method="post">
+    <input type="text" name="comment_text" placeholder="Add a comment..." required style="width:60%;padding:0.5em;">
+    <button type="submit" name="comment">Post</button>
+  </form>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %} 

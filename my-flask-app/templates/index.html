@@ -1,0 +1,130 @@
+{% set cases = [
+  {'id': 'ted-bundy', 'name': 'Ted Bundy', 'img': 'https://upload.wikimedia.org/wikipedia/commons/5/5a/Ted_Bundy_headshot.jpg', 'desc': 'The charming killer who shocked America.'},
+  {'id': 'zodiac-killer', 'name': 'Zodiac Killer', 'img': 'https://upload.wikimedia.org/wikipedia/commons/6/6b/Zodiac-Killer-symbol.png', 'desc': 'The cryptic murderer who taunted police.'},
+  {'id': 'jack-the-ripper', 'name': 'Jack the Ripper', 'img': 'https://upload.wikimedia.org/wikipedia/commons/7/7e/Jack-the-Ripper-1888.jpg', 'desc': 'The Victorian-era phantom of Whitechapel.'},
+  {'id': 'elizabeth-bathory', 'name': 'Elizabeth Bathory', 'img': 'https://upload.wikimedia.org/wikipedia/commons/2/2e/Elizabeth_Bathory_Portrait.jpg', 'desc': 'The Blood Countess of Hungary.'},
+  {'id': 'unabomber', 'name': 'The Unabomber', 'img': 'https://upload.wikimedia.org/wikipedia/commons/4/4a/Ted_Kaczynski.jpg', 'desc': 'The manifesto bomber who terrorized a nation.'}
+] %}
+
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+.lock-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  background: rgba(20,0,30,0.92);
+  color: #ffb703;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  z-index: 10;
+  text-align: center;
+}
+.locked-card {
+  position: relative;
+  overflow: hidden;
+}
+</style>
+<section class="hero">
+  <h2 style="font-family:'Creepster',cursive;color:#ff1744;text-shadow:0 0 16px #a1002b,0 0 32px #fff;font-size:2.7em;">Welcome to Sinister Minds</h2>
+  <p style="font-size:1.3em;max-width:600px;margin:0 auto 2em auto;">Dare to uncover the secrets of the world’s most chilling crimes, twisted minds, and haunted legends? Step into the darkness—if you’re brave enough.</p>
+  <a href="#explore" class="explore-btn" style="background:#ff1744;color:#fff;padding:0.8em 2em;border-radius:8px;font-size:1.2em;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 16px #a1002b;transition:background 0.2s;">Start Exploring</a>
+</section>
+
+<section id="explore" class="cards" style="margin-top:2em;">
+  {% for case in cases %}
+  <div class="card locked-card" id="card-{{ case.id }}">
+    <div class="lock-overlay" id="lock-{{ case.id }}">
+      <span style="font-size:2em;">🔒</span>
+      <p style="margin:0.5em 0 0 0;">Unlock by solving a riddle!</p>
+      <button onclick="showRiddle('{{ case.id }}')" class="explore-btn" style="background:#ffb703;color:#222;padding:0.5em 1.5em;border-radius:6px;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 8px #a1002b;">Unlock</button>
+    </div>
+    <img src="{{ case.img }}" alt="{{ case.name }}" style="width:100%;border-radius:8px 8px 0 0;">
+    <h4>{{ case.name }}</h4>
+    <p>{{ case.desc }}</p>
+  </div>
+  {% endfor %}
+</section>
+
+<section class="cards" style="margin-top:2em;">
+  <div class="card" style="text-align:center;">
+    <a href="/psychology" style="text-decoration:none;"><span style="font-size:2.5em;">🧠</span>
+    <h4 style="font-family:'Creepster',cursive;color:#ffb703;">Dark Psychology</h4></a>
+    <p>Explore the twisted science of the criminal mind.</p>
+    <a href="/psychology" class="explore-btn" style="background:#ffb703;color:#222;padding:0.5em 1.5em;border-radius:6px;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 8px #a1002b;">Enter</a>
+  </div>
+  <div class="card" style="text-align:center;">
+    <a href="/horror" style="text-decoration:none;"><span style="font-size:2.5em;">👻</span>
+    <h4 style="font-family:'Creepster',cursive;color:#ffb703;">Horror Vault</h4></a>
+    <p>True stories and urban legends to haunt your dreams.</p>
+    <a href="/horror" class="explore-btn" style="background:#ffb703;color:#222;padding:0.5em 1.5em;border-radius:6px;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 8px #a1002b;">Enter</a>
+  </div>
+</section>
+
+<section class="cards" style="margin-top:2em;">
+  <div class="card" style="background:#3a003a;color:#ffb703;text-align:center;">
+    <h4 style="font-family:'Creepster',cursive;">Horror & Psychology Trivia</h4>
+    <ul style="text-align:left;">
+      <li>Did you know? <b>Jack the Ripper</b> was never caught, and his identity is still a mystery.</li>
+      <li>The <b>Zodiac Killer</b> sent cryptic ciphers to newspapers, some of which remain unsolved.</li>
+      <li><b>Elizabeth Bathory</b> is said to have bathed in the blood of her victims.</li>
+      <li><b>Criminal profiling</b> was first used in the hunt for Jack the Ripper.</li>
+      <li>Some serial killers have above-average IQs, making them harder to catch.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- Riddle Modal -->
+<div id="riddle-modal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(20,0,30,0.85);z-index:1000;align-items:center;justify-content:center;">
+  <div style="background:#1a0025;padding:2em 2.5em;border-radius:16px;box-shadow:0 0 32px #a1002b;max-width:400px;text-align:center;">
+    <h3 style="color:#ff1744;font-family:'Creepster',cursive;">Solve the Riddle</h3>
+    <p id="riddle-text" style="color:#ffb703;font-size:1.1em;"></p>
+    <input id="riddle-answer" type="text" placeholder="Your answer..." style="padding:0.5em;width:80%;border-radius:6px;border:none;margin-bottom:1em;">
+    <br>
+    <button onclick="checkRiddle()" style="background:#ffb703;color:#222;padding:0.5em 1.5em;border-radius:6px;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 8px #a1002b;">Submit</button>
+    <button onclick="closeRiddle()" style="background:#ff1744;color:#fff;padding:0.5em 1.5em;border-radius:6px;font-family:'Creepster',cursive;text-decoration:none;box-shadow:0 0 8px #a1002b;margin-left:1em;">Cancel</button>
+    <p id="riddle-feedback" style="color:#ff1744;margin-top:1em;"></p>
+  </div>
+</div>
+
+<script>
+const riddles = {
+  'ted-bundy': {q: "I am not alive, but I can grow. I don't have lungs, but I need air. What am I?", a: "fire"},
+  'zodiac-killer': {q: "I speak without a mouth and hear without ears. I have no body, but I come alive with wind. What am I?", a: "echo"},
+  'jack-the-ripper': {q: "The more you take, the more you leave behind. What am I?", a: "footsteps"},
+  'elizabeth-bathory': {q: "I have keys but open no locks. I have space but no room. You can enter, but can’t go outside. What am I?", a: "keyboard"},
+  'unabomber': {q: "What has cities, but no houses; forests, but no trees; and water, but no fish?", a: "map"}
+};
+let currentCase = null;
+function showRiddle(caseId) {
+  currentCase = caseId;
+  document.getElementById('riddle-modal').style.display = 'flex';
+  document.getElementById('riddle-text').innerText = riddles[caseId].q;
+  document.getElementById('riddle-answer').value = '';
+  document.getElementById('riddle-feedback').innerText = '';
+}
+function closeRiddle() {
+  document.getElementById('riddle-modal').style.display = 'none';
+}
+function checkRiddle() {
+  const answer = document.getElementById('riddle-answer').value.trim().toLowerCase();
+  if (answer === riddles[currentCase].a) {
+    document.getElementById('lock-' + currentCase).style.display = 'none';
+    closeRiddle();
+  } else {
+    document.getElementById('riddle-feedback').innerText = 'Wrong answer! Try again...';
+  }
+}
+// Lock all cards on DOMContentLoaded
+var caseIds = [{{ cases | map(attribute='id') | map('tojson') | join(', ') }}];
+document.addEventListener('DOMContentLoaded', function() {
+  caseIds.forEach(function(id) {
+    var lock = document.getElementById('lock-' + id);
+    if (lock) lock.style.display = 'flex';
+  });
+});
+</script>
+{% endblock %}

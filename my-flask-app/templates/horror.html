@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 style="font-family: 'Creepster', cursive; color: #ff1744; text-shadow: 0 0 12px #a1002b;">👻 The Horror Vault</h2>
+<p style="font-size:1.2em;">Dare to enter? Here you’ll find the most terrifying true stories and urban legends that haunt the darkest corners of the world.</p>
+
+<section class="horror-list">
+  <h3 style="color:#ffb703; font-family:'Creepster',cursive;">Classic Cases</h3>
+  <ul>
+    <li><b>The Amityville Horror</b> <span>🏚️</span> — A haunted house that inspired countless films.</li>
+    <li><b>The Black-Eyed Children</b> <span>👁️</span> — Mysterious children with pitch-black eyes.</li>
+    <li><b>The Enfield Poltergeist</b> <span>👻</span> — A family tormented by a mischievous spirit.</li>
+    <li><b>The Bell Witch</b> <span>🧙‍♀️</span> — A vengeful spirit from Tennessee folklore.</li>
+    <li><b>Slender Man</b> <span>🌲</span> — The internet’s most chilling urban legend.</li>
+  </ul>
+</section>
+
+<section class="random-quote" style="margin-top:2em;">
+  <h4 style="color:#ff1744; font-family:'Creepster',cursive;">Random Horror Quote</h4>
+  <div class="quote-box" style="background:#1a0025;padding:1em 2em;border-radius:10px;box-shadow:0 0 12px #a1002b;">
+    <span id="quote-text">“We all go a little mad sometimes.” — Norman Bates</span>
+    <button onclick="showQuote()" style="margin-left:1em;background:#ffb703;color:#222;border:none;border-radius:6px;padding:0.3em 1em;cursor:pointer;font-weight:bold;">Show Another</button>
+  </div>
+</section>
+
+<script>
+const quotes = [
+  "“We all go a little mad sometimes.” — Norman Bates",
+  "“Do you like scary movies?” — Scream",
+  "“Here’s Johnny!” — The Shining",
+  "“Whatever you do, don’t fall asleep.” — A Nightmare on Elm Street",
+  "“They’re here.” — Poltergeist",
+  "“I see dead people.” — The Sixth Sense",
+  "“The power of Christ compels you!” — The Exorcist"
+];
+function showQuote() {
+  const idx = Math.floor(Math.random() * quotes.length);
+  document.getElementById('quote-text').innerText = quotes[idx];
+}
+</script>
+{% endblock %}

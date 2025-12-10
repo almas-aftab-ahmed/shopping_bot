@@ -1,0 +1,240 @@
+body {
+    background: linear-gradient(135deg, #1a0025 0%, #2d001a 100%);
+    color: #e0d6f6;
+    font-family: 'Segoe UI', 'Creepster', 'Arial', sans-serif;
+    margin: 0;
+    letter-spacing: 0.02em;
+}
+
+.site-header {
+    background: linear-gradient(90deg, #3a003a 0%, #5c1515 100%);
+    padding: 1.5rem;
+    text-align: center;
+    box-shadow: 0 0 30px #2d001a;
+    border-bottom: 3px solid #a1002b;
+}
+
+.site-header h1 {
+    color: #ff1744;
+    margin: 0;
+    text-shadow: 0 0 10px #a1002b, 0 0 20px #ff1744;
+    font-family: 'Creepster', 'Segoe UI', cursive;
+    letter-spacing: 0.1em;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin-top: 1rem;
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+}
+
+nav a, .dropbtn {
+    color: #ffb703;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 1.1em;
+    letter-spacing: 0.05em;
+    transition: color 0.2s, text-shadow 0.2s;
+    text-shadow: 0 0 8px #a1002b;
+}
+
+nav a:hover, .dropbtn:hover {
+    color: #ff1744;
+    text-shadow: 0 0 12px #ff1744, 0 0 20px #fff;
+}
+
+.dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-content {
+    background-color: #2d001a;
+    box-shadow: 0 8px 32px 0 #3a003a;
+}
+
+.dropdown-content a {
+    color: #ffb703;
+    padding: 12px 16px;
+    text-decoration: none;
+    display: block;
+    transition: background 0.2s, color 0.2s;
+}
+
+.dropdown-content a:hover {
+    background-color: #3a003a;
+    color: #ff1744;
+    text-shadow: 0 0 8px #ff1744;
+}
+
+.dropdown:hover .dropdown-content {
+  display: block;
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem 2rem;
+    background: linear-gradient(120deg, #2d001a 60%, #1a0025 100%);
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 0 40px #3a003a inset;
+    border-radius: 0 0 40px 40px;
+}
+
+.hero h2 {
+    font-family: 'Creepster', 'Segoe UI', cursive;
+    color: #ff1744;
+    text-shadow: 0 0 16px #a1002b, 0 0 32px #fff;
+    font-size: 2.5em;
+}
+
+.featured-case {
+    padding: 2rem;
+    background: linear-gradient(90deg, #2d001a 60%, #3a003a 100%);
+    border-left: 6px solid #ff1744;
+    margin: 2rem;
+    box-shadow: 0 0 20px #3a003a;
+    border-radius: 12px;
+}
+
+.cards {
+    display: flex;
+    gap: 1.5rem;
+    padding: 2rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: linear-gradient(135deg, #1a0025 60%, #2d001a 100%);
+    padding: 1.5rem;
+    border-radius: 16px;
+    width: 280px;
+    box-shadow: 0 0 20px #a1002b, 0 0 40px #3a003a inset;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 2px solid #3a003a;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: scale(1.07) rotate(-1deg);
+    box-shadow: 0 0 40px #ff1744, 0 0 80px #3a003a inset;
+    border-color: #ff1744;
+}
+
+.card h4 {
+    color: #ffb703;
+    text-shadow: 0 0 8px #ff1744;
+    font-family: 'Creepster', 'Segoe UI', cursive;
+}
+
+.card p {
+    color: #e0d6f6;
+    font-size: 1.05em;
+}
+
+footer {
+    background: #1a0025;
+    text-align: center;
+    padding: 1rem;
+    color: #a1002b;
+    font-family: 'Creepster', 'Segoe UI', cursive;
+    letter-spacing: 0.1em;
+    font-size: 1.1em;
+    border-top: 2px solid #3a003a;
+    box-shadow: 0 -2px 20px #3a003a;
+}
+
+.comments-section {
+    margin-top: 2em;
+    background: linear-gradient(90deg, #2d001a 60%, #3a003a 100%);
+    padding: 1em 2em;
+    border-radius: 10px;
+    box-shadow: 0 2px 16px #3a003a;
+}
+.comments-section h3 {
+    margin-top: 0;
+    color: #ffb703;
+    font-family: 'Creepster', 'Segoe UI', cursive;
+}
+.comments-section ul {
+    list-style: none;
+    padding: 0;
+}
+.comments-section li {
+    background: #3a003a;
+    margin: 0.5em 0;
+    padding: 0.5em 1em;
+    border-radius: 6px;
+    color: #e0d6f6;
+    box-shadow: 0 0 8px #a1002b;
+}
+.comments-section form {
+    margin-bottom: 1em;
+    display: flex;
+    gap: 0.5em;
+}
+.comments-section input[type="text"] {
+    border: none;
+    border-radius: 6px;
+    padding: 0.5em;
+    background: #1a0025;
+    color: #fff;
+    box-shadow: 0 0 6px #3a003a inset;
+}
+.comments-section button {
+    background: #ffb703;
+    color: #222;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 8px #a1002b;
+}
+.comments-section button:hover {
+    background: #ff1744;
+    color: #fff;
+    box-shadow: 0 0 16px #ff1744;
+}
+form button[name="like"] {
+    background: #ff1744;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    padding: 0.5em 1em;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 1em;
+    transition: background 0.2s, color 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 8px #a1002b;
+}
+form button[name="like"]:hover {
+    background: #ffb703;
+    color: #222;
+    box-shadow: 0 0 16px #ffb703;
+}
+
+.famous-cases-list li {
+    color: #ffb703;
+    font-size: 1.1em;
+    margin-bottom: 0.7em;
+    text-shadow: 0 0 6px #3a003a;
+}
+.famous-cases-list a {
+    color: #ff1744;
+    text-decoration: underline wavy #ffb703;
+    font-family: 'Creepster', 'Segoe UI', cursive;
+    font-size: 1.1em;
+    transition: color 0.2s, text-shadow 0.2s;
+}
+.famous-cases-list a:hover {
+    color: #fff;
+    text-shadow: 0 0 12px #ff1744, 0 0 20px #fff;
+}
+  

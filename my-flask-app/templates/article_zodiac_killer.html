@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Zodiac Killer</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/Zodiac-Killer-symbol.png" alt="Zodiac Killer" style="width:120px;float:right;margin:0 0 1em 1em;border-radius:8px;">
+<p>The <strong>Zodiac Killer</strong> is an unidentified serial killer who operated in Northern California in the late 1960s and early 1970s. The killer taunted police and media with cryptic letters, ciphers, and phone calls, and claimed to have killed as many as 37 people.</p>
+<p><em>Why is the Zodiac Killer so famous?</em> The case remains unsolved, and the killer’s identity is one of the greatest mysteries in American crime history.</p>
+
+<form method="post" style="margin-top:2em;">
+  <button type="submit" name="like">👍 Like</button> <span>{{ like_count }} likes</span>
+</form>
+
+<div class="comments-section">
+  <h3>Comments</h3>
+  <form method="post">
+    <input type="text" name="comment_text" placeholder="Add a comment..." required style="width:60%;padding:0.5em;">
+    <button type="submit" name="comment">Post</button>
+  </form>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %} 

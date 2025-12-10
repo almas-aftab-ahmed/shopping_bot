@@ -1,0 +1,41 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h2 style="font-family: 'Creepster', cursive; color: #ff1744; text-shadow: 0 0 12px #a1002b;">🧠 Psychology of Darkness</h2>
+<p style="font-size:1.2em;">Step into the shadowy corners of the human mind. Here, we explore the twisted psychology behind infamous crimes and the chilling phenomena that drive people to the edge.</p>
+
+<section class="psy-list">
+  <h3 style="color:#ffb703; font-family:'Creepster',cursive;">Fascinating Phenomena</h3>
+  <ul>
+    <li><b>Antisocial Personality Disorder</b> <span>😈</span> — Often found in serial offenders.</li>
+    <li><b>Dissociative Identity Disorder</b> <span>🧩</span> — When one mind splits into many.</li>
+    <li><b>Psychopathy</b> <span>🩸</span> — The mask of sanity and lack of empathy.</li>
+    <li><b>Paranoia</b> <span>👁️</span> — When fear becomes a driving force.</li>
+    <li><b>Obsession</b> <span>🔪</span> — The root of many chilling crimes.</li>
+  </ul>
+</section>
+
+<section class="did-you-know" style="margin-top:2em;">
+  <h4 style="color:#ff1744; font-family:'Creepster',cursive;">Did You Know?</h4>
+  <div class="fact-box" style="background:#3a003a;padding:1em 2em;border-radius:10px;box-shadow:0 0 12px #a1002b;">
+    <span id="fact-text">Ted Bundy once worked at a suicide hotline, saving lives while secretly taking them.</span>
+    <button onclick="showFact()" style="margin-left:1em;background:#ffb703;color:#222;border:none;border-radius:6px;padding:0.3em 1em;cursor:pointer;font-weight:bold;">Show Another Fact</button>
+  </div>
+</section>
+
+<script>
+const facts = [
+  "Ted Bundy once worked at a suicide hotline, saving lives while secretly taking them.",
+  "The Zodiac Killer sent cryptic ciphers to newspapers, some of which remain unsolved.",
+  "Jack the Ripper was never caught, and his identity is still a mystery.",
+  "Elizabeth Bathory is said to have bathed in the blood of her victims.",
+  "The Unabomber was a Harvard graduate and mathematics prodigy.",
+  "Some serial killers have above-average IQs, making them harder to catch.",
+  "Criminal profiling was first used in the hunt for Jack the Ripper."
+];
+function showFact() {
+  const idx = Math.floor(Math.random() * facts.length);
+  document.getElementById('fact-text').innerText = facts[idx];
+}
+</script>
+{% endblock %} 

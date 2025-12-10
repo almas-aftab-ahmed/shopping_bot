@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Sinister Minds</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <h1>🧠 Sinister Minds</h1>
+    <nav>
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/stories">Stories</a></li>
+        <li><a href="/psychology">Psychology</a></li>
+        <li><a href="/horror">Horror Vault</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropbtn">Famous Cases</a>
+          <div class="dropdown-content">
+            <a href="/article/ted-bundy">Ted Bundy</a>
+            <a href="/article/zodiac-killer">Zodiac Killer</a>
+            <a href="/article/jack-the-ripper">Jack the Ripper</a>
+            <a href="/article/elizabeth-bathory">Elizabeth Bathory</a>
+            <a href="/article/unabomber">The Unabomber</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Sinister Minds | Where Darkness Speaks</p>
+  </footer>
+</body>
+</html>

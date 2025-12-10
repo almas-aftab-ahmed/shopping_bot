@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+{% block content %}
+<h2>Jack the Ripper</h2>
+<img src="https://upload.wikimedia.org/wikipedia/commons/7/7e/Jack-the-Ripper-1888.jpg" alt="Jack the Ripper" style="width:220px;float:right;margin:0 0 1em 1em;border-radius:8px;">
+<p><strong>Jack the Ripper</strong> is the nickname given to an unidentified serial killer who terrorized London’s Whitechapel district in 1888. The Ripper’s brutal murders and taunting letters to police created a media frenzy and inspired countless theories about his identity.</p>
+<p><em>Why does Jack the Ripper endure?</em> The case remains unsolved, and the Ripper’s legend has become a part of popular culture and criminal folklore.</p>
+
+<form method="post" style="margin-top:2em;">
+  <button type="submit" name="like">👍 Like</button> <span>{{ like_count }} likes</span>
+</form>
+
+<div class="comments-section">
+  <h3>Comments</h3>
+  <form method="post">
+    <input type="text" name="comment_text" placeholder="Add a comment..." required style="width:60%;padding:0.5em;">
+    <button type="submit" name="comment">Post</button>
+  </form>
+  <ul>
+    {% for comment in comments %}
+      <li>{{ comment }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %} 
